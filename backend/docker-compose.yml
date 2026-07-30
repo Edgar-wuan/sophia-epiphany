@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: bookshelf-backend
+    volumes:
+      - ./backend/storage:/app/storage
+      - ./backend/data:/app/data
+    env_file:
+      - ./backend/.env
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  frontend:
+    build: ./frontend
+    container_name: bookshelf-frontend
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # 可选：用于格式转换（mobi -> epub），按需启动
+  # 启动方式：docker compose --profile convert up -d calibre
+  calibre:
+    image: linuxserver/calibre:latest
+    profiles: ["convert"]
+    container_name: bookshelf-calibre
+    volumes:
+      - ./backend/storage:/books
+    restart: "no"
