@@ -1,0 +1,293 @@
+/* ============================================
+   书架 BookShelf · 全局设计系统
+   古典文学气息 × 现代简约
+   ============================================ */
+
+/* 使用系统字体栈，避免每次请求外部字体（省流量+提速） */
+:root {
+  --font-serif: 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC', serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+:root {
+  /* 主色调：书卷青 */
+  --color-primary: #2c5f5d;
+  --color-primary-light: #3a7a78;
+  --color-primary-dark: #1f4240;
+  --color-primary-soft: rgba(44, 95, 93, 0.08);
+
+  /* 强调色：朱砂红 */
+  --color-accent: #c8463a;
+  --color-accent-light: #d96b5f;
+  --color-accent-soft: rgba(200, 70, 58, 0.1);
+
+  /* 金色点缀 */
+  --color-gold: #b8893c;
+  --color-gold-soft: rgba(184, 137, 60, 0.12);
+
+  /* 背景层级 */
+  --color-bg: #f7f4ef;
+  --color-bg-soft: #efe9df;
+  --color-card: #fffdf8;
+  --color-card-elevated: #ffffff;
+  --color-overlay: rgba(31, 38, 36, 0.5);
+
+  /* 文字 */
+  --color-text: #2a2622;
+  --color-text-secondary: #6b645c;
+  --color-text-tertiary: #9b9389;
+  --color-text-inverse: #fffdf8;
+
+  /* 边框 */
+  --color-border: #e3dccc;
+  --color-border-light: #ede7da;
+  --color-border-strong: #c9bfac;
+
+  /* 阴影：柔和、有层次 */
+  --shadow-xs: 0 1px 2px rgba(42, 38, 34, 0.04);
+  --shadow-sm: 0 2px 8px rgba(42, 38, 34, 0.06);
+  --shadow-card: 0 4px 16px rgba(42, 38, 34, 0.08);
+  --shadow-hover: 0 12px 32px rgba(44, 95, 93, 0.16);
+  --shadow-elevated: 0 16px 48px rgba(42, 38, 34, 0.14);
+
+  /* 圆角 */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* 过渡 */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* 字体 */
+  --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+html, body, #app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--color-bg);
+  background-image:
+    radial-gradient(at 0% 0%, rgba(184, 137, 60, 0.04) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(44, 95, 93, 0.04) 0px, transparent 50%);
+  background-attachment: fixed;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* { box-sizing: border-box; }
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+  &:hover { color: var(--color-primary-light); }
+}
+
+/* ============================================
+   Element Plus 主题覆盖
+   ============================================ */
+
+/* 主按钮 */
+.el-button--primary {
+  --el-button-bg-color: var(--color-primary);
+  --el-button-border-color: var(--color-primary);
+  --el-button-hover-bg-color: var(--color-primary-light);
+  --el-button-hover-border-color: var(--color-primary-light);
+  --el-button-active-bg-color: var(--color-primary-dark);
+  --el-button-active-border-color: var(--color-primary-dark);
+}
+
+/* 文字按钮 */
+.el-button--text, .el-button.is-text {
+  color: var(--color-primary);
+  &:hover { color: var(--color-primary-light); }
+}
+
+/* 链接 */
+.el-link.el-link--primary {
+  --el-link-text-color: var(--color-primary);
+  --el-link-hover-text-color: var(--color-primary-light);
+}
+
+/* 输入框 */
+.el-input__wrapper {
+  background-color: var(--color-card) !important;
+  box-shadow: 0 0 0 1px var(--color-border) inset !important;
+  border-radius: var(--radius-md) !important;
+  transition: box-shadow var(--transition-fast);
+  &:hover { box-shadow: 0 0 0 1px var(--color-border-strong) inset !important; }
+  &.is-focus {
+    box-shadow: 0 0 0 1px var(--color-primary) inset !important;
+  }
+}
+
+/* 卡片 */
+.el-card {
+  --el-card-bg-color: var(--color-card);
+  --el-card-border-color: var(--color-border-light);
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+/* 标签 */
+.el-tag {
+  border-radius: var(--radius-sm);
+  &--primary {
+    --el-tag-bg-color: var(--color-primary-soft);
+    --el-tag-border-color: transparent;
+    --el-tag-text-color: var(--color-primary);
+  }
+}
+
+/* 分页 */
+.el-pagination {
+  --el-pagination-button-bg-color: var(--color-card);
+  --el-pagination-hover-color: var(--color-primary);
+}
+
+/* 下拉菜单 */
+.el-dropdown-menu {
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-elevated) !important;
+  border: 1px solid var(--color-border-light) !important;
+  padding: 4px !important;
+}
+.el-dropdown-menu__item {
+  border-radius: var(--radius-sm);
+  &:hover {
+    background-color: var(--color-primary-soft) !important;
+    color: var(--color-primary) !important;
+  }
+}
+
+/* 消息提示 */
+.el-message {
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+/* 对话框 */
+.el-dialog {
+  border-radius: var(--radius-lg) !important;
+  overflow: hidden;
+}
+
+/* 表格 */
+.el-table {
+  --el-table-border-color: var(--color-border-light);
+  --el-table-header-bg-color: var(--color-bg-soft);
+  --el-table-row-hover-bg-color: var(--color-primary-soft);
+}
+
+/* 标签页 */
+.el-tabs__item {
+  font-family: var(--font-serif);
+  &.is-active { color: var(--color-primary); }
+}
+.el-tabs__active-bar {
+  background-color: var(--color-primary);
+}
+
+/* 滑块 */
+.el-slider__bar {
+  background-color: var(--color-primary);
+}
+.el-slider__button {
+  border-color: var(--color-primary);
+}
+
+/* 空状态 */
+.el-empty__description p {
+  color: var(--color-text-tertiary);
+  font-family: var(--font-serif);
+}
+
+/* ============================================
+   暗黑模式（墨韵）
+   ============================================ */
+
+html.dark {
+  --color-bg: #161513;
+  --color-bg-soft: #1f1d1a;
+  --color-card: #22201c;
+  --color-card-elevated: #2a2722;
+  --color-overlay: rgba(0, 0, 0, 0.7);
+
+  --color-text: #e8e2d5;
+  --color-text-secondary: #a89f8f;
+  --color-text-tertiary: #6b645c;
+
+  --color-border: #3a362f;
+  --color-border-light: #2e2a25;
+  --color-border-strong: #4a443a;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --shadow-elevated: 0 16px 48px rgba(0, 0, 0, 0.6);
+}
+
+/* ============================================
+   滚动条
+   ============================================ */
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 5px;
+  border: 2px solid var(--color-bg);
+  &:hover { background: var(--color-text-tertiary); }
+}
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ============================================
+   工具类
+   ============================================ */
+
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.text-ellipsis-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.font-serif { font-family: var(--font-serif); }
+
+/* 渐入动画 */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up { animation: fadeInUp 0.4s ease-out both; }
+
+/* 页面切换过渡 */
+.page-enter-active, .page-leave-active {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.page-enter-from { opacity: 0; transform: translateY(8px); }
+.page-leave-to { opacity: 0; }
